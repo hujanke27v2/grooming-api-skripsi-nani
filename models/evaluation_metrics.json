@@ -1,35 +1,46 @@
 {
   "dataset": "PAN12 Test",
-  "total_test": 807229,
+  "rasio_rus": "1:1",
+  "window_size": 5,
+  "mode_window": "per_pengirim",
+  "min_kata": 1,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "max_features": 20000,
+  "c_svm": 1.0,
+  "generated_at": "2026-12-18 18:54:50",
+  "total_test": 1802827,
   "confusion_matrix": {
-    "true_positive": 16036,
-    "false_negative": 3067,
-    "false_positive": 144018,
-    "true_negative": 644108
+    "true_positive": 41629,
+    "false_negative": 14278,
+    "false_positive": 139621,
+    "true_negative": 1607299
   },
   "metrics": {
-    "accuracy": 0.8178,
+    "accuracy": 0.9146,
     "normal": {
-      "precision": 0.9953,
-      "recall": 0.8173,
-      "f1_score": 0.8975,
-      "support": 788126
+      "precision": 0.9912,
+      "recall": 0.9201,
+      "f1_score": 0.9543,
+      "support": 1746920
     },
     "grooming": {
-      "precision": 0.1002,
-      "recall": 0.8394,
-      "f1_score": 0.179,
-      "support": 19103
+      "precision": 0.2297,
+      "recall": 0.7446,
+      "f1_score": 0.3511,
+      "support": 55907
     },
     "macro_avg": {
-      "precision": 0.5477,
-      "recall": 0.8284,
-      "f1_score": 0.5383
+      "precision": 0.6104,
+      "recall": 0.8323,
+      "f1_score": 0.6527
     },
     "weighted_avg": {
-      "precision": 0.9741,
-      "recall": 0.8178,
-      "f1_score": 0.8805
+      "precision": 0.9676,
+      "recall": 0.9146,
+      "f1_score": 0.9356
     }
   }
 }
