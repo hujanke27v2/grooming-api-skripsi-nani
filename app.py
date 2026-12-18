@@ -22,8 +22,8 @@ app.add_middleware(
 )
 
 # Muat vectorizer & model sekali saat API aktif
-vectorizer = joblib.load(MODELS_DIR / "tfidf_vectorizer_rus.joblib")
-model_svm = joblib.load(MODELS_DIR / "svm_linear_pan12_rus.joblib")
+vectorizer = joblib.load(MODELS_DIR / "tfidf_vectorizer.joblib")
+model_svm = joblib.load(MODELS_DIR / "svm_linear_pan12.joblib")
 
 
 class ChatInput(BaseModel):
