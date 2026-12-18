@@ -1,14 +1,19 @@
-# app.py
+import json
+from pathlib import Path
+
 import joblib
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from preprocessing import preprocess_satu_teks
 
+BASE_DIR = Path(__file__).resolve().parent
+MODELS_DIR = BASE_DIR / "models"
+EVAL_FILE = MODELS_DIR / "evaluation_metrics.json"
+
 app = FastAPI(title="API Deteksi Online Grooming PAN12")
 
-# Izinkan akses dari aplikasi web/frontend (nanti batasi ke domain aslimu jika perlu)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -17,8 +22,8 @@ app.add_middleware(
 )
 
 # Muat vectorizer & model sekali saat API aktif
-vectorizer = joblib.load("models/tfidf_vectorizer.joblib")
-model_svm = joblib.load("models/svm_linear_pan12.joblib")
+vectorizer = joblib.load(MODELS_DIR / "tfidf_vectorizer_rus.joblib")
+model_svm = joblib.load(MODELS_DIR / "svm_linear_pan12_rus.joblib")
 
 
 class ChatInput(BaseModel):
@@ -28,6 +33,17 @@ class ChatInput(BaseModel):
 @app.get("/")
 def health_check():
     return {"status": "ok", "message": "API Deteksi Online Grooming aktif"}
+
+
+@app.get("/evaluation")
+def get_evaluation():
+    if not EVAL_FILE.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="File evaluation_metrics.json belum tersedia di folder models/.",
+        )
+    with EVAL_FILE.open("r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 @app.post("/predict")
